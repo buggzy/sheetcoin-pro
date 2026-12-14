@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHEETCOIN PRO — Sheetcoin.solx</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="path">contracts/Sheetcoin.solx</p>
+          <h1>SHEETCOIN PRO Token Contract</h1>
+        </div>
+        <a class="source-link" href="https://github.com/buggzy/sheetcoin-pro">Open repository</a>
+      </header>
+
+      <section class="deployment" aria-label="Deployment">
+        <div class="source-bar">
+          <span>Deployment · Ethereum Mainnet</span>
+        </div>
+        <dl>
+          <dt>Token</dt>
+          <dd><a href="https://etherscan.io/token/0x47D720259EaB76dbdB5f49F8c32DEdDFA136970a"><code>0x47D720259EaB76dbdB5f49F8c32DEdDFA136970a</code></a></dd>
+          <dt>Deployer</dt>
+          <dd><a href="https://etherscan.io/address/0x440a63Dd9e9eD85A7B0D349aC183dF658E8f052d"><code>0x440a63Dd9e9eD85A7B0D349aC183dF658E8f052d</code></a></dd>
+        </dl>
+      </section>
+
+      <section class="deployment" aria-label="Build">
+        <div class="source-bar">
+          <span>Build</span>
+        </div>
+        <p style="padding: 0 1rem 1rem">
+          The <code>.solx</code> below is the public surface. The resolved control
+          logic is produced by the <code>sheetc</code> optimizing compiler at
+          build time. Run <code>npm run build</code> to compile the contract.
+        </p>
+      </section>
+
+      <section class="source-panel" aria-label="Sheetcoin Solx source code">
+        <div class="source-bar">
+          <span>Solx</span>
+          <button id="copy-source" type="button">Copy</button>
+        </div>
+        <pre><code id="contract-source">Loading contracts/Sheetcoin.solx…</code></pre>
+      </section>
+    </main>
+
+    <script>
+      const sourceElement = document.querySelector("#contract-source");
+      const copyButton = document.querySelector("#copy-source");
+
+      fetch("contracts/Sheetcoin.solx")
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then((source) => {
+          sourceElement.textContent = source;
+          copyButton.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(source);
+            copyButton.textContent = "Copied";
+          });
+        })
+        .catch(() => {
+          sourceElement.textContent = "Unable to load contracts/Sheetcoin.solx.";
+          copyButton.hidden = true;
+        });
+    </script>
+  </body>
+</html>
